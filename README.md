@@ -28,9 +28,9 @@ The app is beginner-friendly and demonstrates basic programming concepts like lo
 ## 📂 Project Structure
 
 ```
-quiz-app/
+quiz/
 │
-├── quiz.py        # Main Python file
+├── quizapp.py        # Main Python file
 └── README.md      # Project documentation
 ```
 
