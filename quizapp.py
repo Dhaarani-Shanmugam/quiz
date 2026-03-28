@@ -1,56 +1,94 @@
-# Function to run the quiz
-def run_quiz():
+import tkinter as tk
+from tkinter import messagebox
 
-    # List of questions (each question is a dictionary)
-    questions = [
-        {
-            "question": "What is the capital of India? ",
-            "answer": "delhi"
-        },
-        {
-            "question": "Which language is used for web apps? ",
-            "answer": "javascript"
-        },
-        {
-            "question": "Who developed Python? ",
-            "answer": "guido van rossum"
-        },
-        {
-            "question": "What is 5 + 3? ",
-            "answer": "8"
-        }
-    ]
+# Quiz Data
+quiz_data = [
+    {
+        "question": "What is the capital of India?",
+        "options": ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+        "answer": "Delhi"
+    },
+    {
+        "question": "Which language is used for web apps?",
+        "options": ["Python", "Java", "JavaScript", "C++"],
+        "answer": "JavaScript"
+    },
+    {
+        "question": "Who developed Python?",
+        "options": ["Dennis Ritchie", "Guido van Rossum", "James Gosling", "Bjarne Stroustrup"],
+        "answer": "Guido van Rossum"
+    },
+    {
+        "question": "What is 5 + 3?",
+        "options": ["6", "7", "8", "9"],
+        "answer": "8"
+    }
+]
 
-    # Variable to store score
-    score = 0
+# Variables
+current_q = 0
+score = 0
 
-    # Loop through each question
-    for q in questions:
+# Window
+root = tk.Tk()
+root.title("Quiz App")
+root.geometry("400x300")
+root.config(bg="white")
 
-        # Take input from user and convert to lowercase
-        user_answer = input(q["question"]).lower()
+# Question Label
+question_label = tk.Label(root, text="", font=("Arial", 14), wraplength=350, bg="white")
+question_label.pack(pady=20)
 
-        # Check if answer is correct
-        if user_answer == q["answer"]:
-            print("✅ Correct!")
-            score += 1   # Increase score
-        else:
-            print("❌ Wrong! Correct answer is:", q["answer"])
+# Selected option variable
+selected_option = tk.StringVar()
 
-    # Display final score
-    print("\nYour final score is:", score, "/", len(questions))
+# Radio buttons
+radio_buttons = []
+for i in range(4):
+    rb = tk.Radiobutton(root, text="", variable=selected_option,
+                        font=("Arial", 12), bg="white", anchor="w")
+    rb.pack(fill="x", padx=20, pady=2)
+    radio_buttons.append(rb)
 
+# Load Question
+def load_question():
+    question_label.config(text=quiz_data[current_q]["question"])
+    selected_option.set(None)
 
-# Main program starts here
-while True:
+    for i, option in enumerate(quiz_data[current_q]["options"]):
+        radio_buttons[i].config(text=option, value=option)
 
-    # Call the quiz function
-    run_quiz()
+# Next Button Function
+def next_question():
+    global current_q, score
 
-    # Ask user if they want to play again
-    choice = input("\nDo you want to play again? (yes/no): ").lower()
+    selected = selected_option.get()
 
-    # Exit condition
-    if choice != "yes":
-        print("Thanks for playing! 😊")
-        break   # Stop the loop
+    if selected == "":
+        messagebox.showwarning("Warning", "Please select an option!")
+        return
+
+    if selected == quiz_data[current_q]["answer"]:
+        score += 1
+
+    current_q += 1
+
+    if current_q < len(quiz_data):
+        load_question()
+    else:
+        show_result()
+
+# Show Result
+def show_result():
+    messagebox.showinfo("Result", f"Your Score: {score}/{len(quiz_data)}")
+    root.quit()
+
+# Next Button
+next_btn = tk.Button(root, text="Next", command=next_question,
+                     bg="#007BFF", fg="white", font=("Arial", 12))
+next_btn.pack(pady=20)
+
+# Start Quiz
+load_question()
+
+root.mainloop()
